@@ -1,0 +1,18 @@
+from setuptools import Extension, setup
+from Cython.Build import cythonize
+
+sourcefiles = [ 'cxx_interface.cpp', 'py_interface.pyx' ]
+
+extensions = [Extension(name="sgchol",
+                        sources=sourcefiles,
+                        include_dirs=['@SGCHOL_STAGE_INSTALL_DIR@/include'],
+                        libraries=['sgchol'],
+                        library_dirs=['@SGCHOL_LIB_OUTPUT_DIR@'],
+                        extra_compile_args=['-Wno-unreachable-code-fallthrough -std=c++17'],
+                        @SGCHOL_CYTHON_RUNTIME_LIB_LINE@
+                       )
+             ]
+
+setup(
+    ext_modules = cythonize(extensions)
+)

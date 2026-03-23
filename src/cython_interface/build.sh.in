@@ -1,0 +1,44 @@
+
+# set any architecture flags needed by setuptools
+@SGCHOL_CYTHON_ARCH_FLAG_LINE@
+
+# build the python module's .so file
+@Python3_EXECUTABLE@ setup.py build_ext --build-lib .
+
+## # clean up build files
+## @Python3_EXECUTABLE@ setup.py clean
+
+# ensure that find works
+@FIND_EXEC@ . -maxdepth 1 -name sgchol*.so >> /dev/null 2>&1
+if [ "$?" -ne "0" ]; then
+  @ECHO_EXEC@ ""
+  @ECHO_EXEC@ "error: problem running find command looking for files matching sgchol*.so"
+  @ECHO_EXEC@ ""
+  exit 1
+fi
+
+# ensure that wc works
+@FIND_EXEC@ . -maxdepth 1 -name sgchol*.so | @WC_EXEC@ -l >> /dev/null 2>&1
+if [ "$?" -ne "0" ]; then
+  @ECHO_EXEC@ ""
+  @ECHO_EXEC@ "error: problem running wc command looking for files matching sgchol*.so"
+  @ECHO_EXEC@ ""
+  exit 1
+fi
+
+# get a count of how many files match the sgchol*.so pattern
+x=$(@FIND_EXEC@ . -maxdepth 1 -name sgchol*.so | @WC_EXEC@ -l)
+
+# if we found the wrong number of files matching sgchol*.so then we have an error
+if [ "$x" -ne "1" ]; then
+  @ECHO_EXEC@ ""
+  @ECHO_EXEC@ "error: expected 1 file matching sgchol*.so but found $x"
+  @ECHO_EXEC@ ""
+  exit 1
+fi
+
+# copy the python module shared library file into the install staging location
+@CP_EXEC@ sgchol*.so @SGCHOL_STAGE_INSTALL_DIR@/python_module/sgchol.so
+
+# copy the python module shared library file into the directory in which we will perform python tests
+@CP_EXEC@ sgchol*.so @SGCHOL_PYTHON_TEST_DIR@/sgchol.so

@@ -1,0 +1,13 @@
+#include "python_stuff.hpp"
+
+std::string sgchol::python_executable_str() {
+  return std::string("@Python3_EXECUTABLE@");
+}
+
+std::string sgchol::script_finding::script_install_dir() {
+  return std::string("@INSTALL_LOCATION_OF_PYTHON_SCRIPTS@");
+}
+
+std::string sgchol::script_finding::script_build_dir() {
+  return std::string("@BUILD_LOCATION_OF_PYTHON_SCRIPTS@");
+}

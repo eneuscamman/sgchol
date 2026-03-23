@@ -1,0 +1,13 @@
+
+if(APPLE)
+     message(STATUS "updating rpath for python module using Apple's install_name_tool")
+     execute_process(COMMAND @BASH_EXEC@ update_rpath_macos.sh
+                     WORKING_DIRECTORY @SGCHOL_CYTHON_BUILD_DIR@)
+else()
+     message(STATUS "updating rpath for python module using cmake")
+     file(RPATH_CHANGE
+          FILE "@CMAKE_INSTALL_PREFIX@/python_module/sgchol.so"
+          OLD_RPATH "@SGCHOL_LIB_OUTPUT_DIR@"
+          NEW_RPATH "@CMAKE_INSTALL_PREFIX@/lib")
+endif()
+message(STATUS "done updating rpath for python module")

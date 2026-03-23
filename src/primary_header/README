@@ -1,0 +1,8 @@
+This directory contains the header file that other
+projects should include when using the sgchol library.
+
+This header file will be placed in the include directory
+at the install location.
+
+Other headers, which this header file will include in turn,
+will be placed in include/sgchol_detail

@@ -1,0 +1,67 @@
+#########################################
+############# Components ################
+#########################################
+
+sgchol builds with cmake and installs two key components:
+  - the C++-based sgchol shared object library
+  - the Cython-based sgchol python module, which interfaces to the C++ library
+
+#########################################
+############# Prerequisites #############
+#########################################
+
+Note: if you have access to version 003 of the neuscamman group container, see end of this file.
+
+Otherwise, to successfully build and install these components, you will need:
+
+1. A C/C++ compiler.  So far, GNU on Ubuntu and clang on macOS both appear to work.
+
+2. cmake
+
+3. The libint shared object library (see https://github.com/evaleev/libint).
+   Be sure to set LIBINT2_BUILD_SHARED_AND_STATIC_LIBS to ON when building libint.
+
+4. Boost header files (needed for the interface to libint)
+
+5. Eigen3 header files (needed for the interface to libint)
+
+6. Python3 with the cython, wheel, setuptools, and numpy packages.  These can be got with pip.
+
+An external BLAS library is optional but highly recommended.
+Currently, sgchol supports Apple Accelerate and MKL.
+
+#########################################
+############# cmake configuration #######
+#########################################
+
+If you are relying on a python virtual environment, activate it.
+
+Starting in the same directory as these instructions, run the following:
+
+   mkdir build
+   cd build
+   export LIBINT_ROOT=/path/to/your/libint/install
+   export MKLROOT=/path/to/mkl # If using MKL.  Even better, source Intel's oneAPI/oneMKL setvars.sh
+   cmake .. -DCMAKE_INSTALL_PREFIX=/path/where/you/want/to/install/sgchol \
+            -DCMAKE_PREFIX_PATH="/path/to/boost/headers;/path/to/eigen3/headers"
+
+####################################
+########## build and test ##########
+####################################
+
+Now run:
+
+   make -j4 && make test
+
+####################################
+############# install ##############
+####################################
+
+Now run:
+
+  make install
+
+The library will now be installed under lib and the python moduel under python_module
+under whichever location you specified using CMAKE_INSTALL_PREFIX.
+Remember to point your PYTHONPATH to the python_module directory if you plan to use
+the python module.

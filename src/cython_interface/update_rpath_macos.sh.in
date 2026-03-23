@@ -1,0 +1,4 @@
+
+# update the rpath of the python module share library
+@INSTALL_NAME_TOOL_EXEC@ -delete_rpath @SGCHOL_LIB_OUTPUT_DIR@  @CMAKE_INSTALL_PREFIX@/python_module/sgchol.so
+@INSTALL_NAME_TOOL_EXEC@ -add_rpath @CMAKE_INSTALL_PREFIX@/lib @CMAKE_INSTALL_PREFIX@/python_module/sgchol.so
